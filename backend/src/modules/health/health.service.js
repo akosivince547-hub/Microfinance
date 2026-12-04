@@ -1,5 +1,6 @@
-import supabase from "../config/supabase.js";
+import { createSupabaseClient } from "../../config/supabase.js";
 export const checkSupabaseConnection = async () => {
+  const supabase = createSupabaseClient();
   const { error } = await supabase.auth.getSession();
 
   if (error) {
@@ -11,4 +12,3 @@ export const checkSupabaseConnection = async () => {
     message: "Supabase client initialized successfully",
   };
 };
-    

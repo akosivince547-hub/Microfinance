@@ -1,4 +1,4 @@
-import { checkSupabaseConnection } from "../service/health.service.js";
+import { checkSupabaseConnection } from "./health.service.js";
 
 export const checkHealth = async (req, res, next) => {
   try {

@@ -1,8 +1,13 @@
+export const notFound = (req, res, next) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`,
+  });
+};
+
 export const errorHandler = (err, req, res, next) => {
-  // Log the actual error on the server
   console.error("Server Error:", err);
 
-  // Use the provided status code when valid
   const statusCode =
     Number.isInteger(err.statusCode) &&
     err.statusCode >= 400 &&
@@ -10,7 +15,6 @@ export const errorHandler = (err, req, res, next) => {
       ? err.statusCode
       : 500;
 
-  // Send a safe response to the client
   return res.status(statusCode).json({
     success: false,
     message:

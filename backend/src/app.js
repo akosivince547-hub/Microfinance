@@ -2,12 +2,13 @@ import express from "express";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 
-import healthRoutes from "./routes/health.routes.js";
-import { errorHandler } from "./middleware/error.middleware.js";
+import authRoutes from "./modules/auth/auth.routes.js";
+import healthRoutes from "./modules/health/health.routes.js";
+
+import { notFound, errorHandler } from "./middleware/error.middleware.js";
 
 const app = express();
 
-// Security middleware
 app.use(helmet());
 app.disable("x-powered-by");
 
@@ -26,16 +27,9 @@ app.use("/api", apiLimiter);
 
 // API routes
 app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
 
-// 404 handler
-app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    message: "Resource not found",
-  });
-});
-
-// Global error handler
+app.use(notFound);
 app.use(errorHandler);
 
 export default app;
