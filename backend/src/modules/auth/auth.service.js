@@ -1,5 +1,48 @@
 import { createSupabaseClient } from "../../config/supabase.js";
 
+const ALLOWED_ROLES = ["manager", "secretary"];
+
+export const fetchProfile = async (supabase, userId) => {
+  const { data: profile, error } = await supabase
+    .from("profiles")
+    .select("user_id, full_name, role, is_active")
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Profile query failed:", {
+      message: error.message,
+      code: error.code,
+      details: error.details,
+      hint: error.hint,
+    });
+
+    const dbError = new Error("Unable to verify user profile");
+    dbError.statusCode = 500;
+    throw dbError;
+  }
+
+  if (!profile) {
+    const notFoundError = new Error("User profile not found");
+    notFoundError.statusCode = 403;
+    throw notFoundError;
+  }
+
+  if (!profile.is_active) {
+    const inactiveError = new Error("Your account is inactive");
+    inactiveError.statusCode = 403;
+    throw inactiveError;
+  }
+
+  if (!ALLOWED_ROLES.includes(profile.role)) {
+    const roleError = new Error("Unauthorized role");
+    roleError.statusCode = 403;
+    throw roleError;
+  }
+
+  return profile;
+};
+
 export const loginUser = async ({ email, password }) => {
   // una gyud ni parts
   const supabase = createSupabaseClient();
@@ -27,36 +70,7 @@ export const loginUser = async ({ email, password }) => {
     throw authError;
   }
 
-  const { data: profile, error: profileError } = await supabase
-    .from("profiles")
-    .select("user_id, full_name, role, is_active")
-    .eq("user_id", data.user.id)
-    .maybeSingle();
-
-  //Check db Errors
-  if (profileError) {
-    const dbError = new Error("Unable to verify user profile");
-    dbError.statusCode = 500;
-    throw dbError;
-  }
-  //   Check if profile Exists
-  if (!profile) {
-    const profileError = new Error("User Profile is not Found");
-    profileError.statusCode = 403;
-    throw profileError;
-  }
-  // Check Account is active
-  if (!profile.is_active) {
-    const inactiveError = new Error("Your account is inactive");
-    inactiveError.statusCode = 403;
-    throw inactiveError;
-  }
-  // Check Role
-  if (!["manager", "secretary"].includes(profile.role)) {
-    const roleError = new Error("UnAuthorized Role");
-    roleError.statusCode = 403;
-    throw roleError;
-  }
+  const profile = await fetchProfile(supabase, data.user.id);
 
   return {
     user: {

@@ -7,8 +7,16 @@ if (!supabaseUrl || !supabaseKey) {
   throw new Error("Missing Supabase environment variables");
 }
 
-export const createSupabaseClient = () => {
+export const createSupabaseClient = (accessToken) => {
   return createClient(supabaseUrl, supabaseKey, {
+    global: accessToken
+      ? {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        }
+      : {},
+
     auth: {
       autoRefreshToken: false,
       persistSession: false,
@@ -16,4 +24,3 @@ export const createSupabaseClient = () => {
     },
   });
 };
-// export default supabase;

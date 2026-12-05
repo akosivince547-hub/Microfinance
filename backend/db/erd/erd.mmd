@@ -1,0 +1,122 @@
+erDiagram
+    auth_users ||--|| profiles : "user_id"
+    collectors ||--o| areas : "collector_id"
+    areas ||--o{ slots : "area_id"
+    borrowers ||--o| slots : "current_borrower_id"
+    borrowers ||--o{ slots : "previous_borrower_id"
+    borrowers ||--o{ loans : "borrower_id"
+    areas ||--o{ daily_drafts : "area_id"
+    borrowers ||--o{ daily_drafts : "borrower_id"
+    profiles ||--o{ daily_drafts : "created_by"
+    areas ||--o{ area_verifications : "area_id"
+    collectors ||--o{ area_verifications : "collector_id"
+    profiles ||--o{ area_verifications : "verified_by"
+    area_verifications ||--o{ payments : "verification_id"
+    borrowers ||--o{ payments : "borrower_id"
+    loans ||--o{ payments : "loan_id + borrower_id"
+    profiles ||--o{ activity_logs : "performed_by"
+    areas ||--o{ activity_logs : "area_id"
+    borrowers ||--o{ activity_logs : "borrower_id"
+    borrowers ||--o{ activity_logs : "previous_borrower_id"
+    collectors ||--o{ activity_logs : "collector_id"
+    collectors ||--o{ activity_logs : "previous_collector_id"
+
+    auth_users {
+        uuid id PK "Supabase Auth"
+        text email
+    }
+    profiles {
+        uuid user_id PK, FK
+        text full_name
+        user_role role
+        boolean is_active
+        timestamptz created_at
+    }
+    collectors {
+        uuid collector_id PK
+        text full_name
+        boolean is_removed
+        timestamptz created_at
+    }
+    areas {
+        uuid area_id PK
+        integer area_number UK
+        text area_name "generated"
+        uuid collector_id UK, FK
+        timestamptz created_at
+    }
+    borrowers {
+        uuid borrower_id PK
+        text full_name UK
+        borrower_status status
+        date inactive_since
+        timestamptz created_at
+    }
+    slots {
+        uuid slot_id PK
+        uuid area_id FK
+        integer position
+        text account_no UK
+        uuid current_borrower_id UK, FK
+        uuid previous_borrower_id FK
+        timestamptz created_at
+    }
+    loans {
+        uuid loan_id PK
+        uuid borrower_id FK
+        loan_type loan_type
+        numeric principal
+        integer term_days
+        date start_date
+        numeric interest_rate "generated"
+        numeric interest_amount "generated"
+        numeric total_payable "generated"
+        date due_date "generated"
+        numeric opening_balance
+        numeric current_balance
+        numeric overdue_interest
+        date overdue_interest_applied_on
+        date fully_paid_on
+        boolean is_current
+        timestamptz created_at
+    }
+    daily_drafts {
+        uuid draft_id PK
+        uuid area_id FK
+        uuid borrower_id FK
+        date collection_date
+        numeric amount
+        uuid created_by FK
+        timestamptz created_at
+    }
+    area_verifications {
+        uuid verification_id PK
+        uuid area_id FK
+        uuid collector_id FK
+        date collection_date
+        numeric system_total
+        numeric counted_cash
+        uuid verified_by FK
+        timestamptz verified_at
+    }
+    payments {
+        uuid payment_id PK
+        uuid verification_id FK
+        uuid loan_id FK
+        uuid borrower_id FK
+        date payment_date
+        numeric amount
+    }
+    activity_logs {
+        uuid log_id PK
+        timestamptz created_at
+        log_action action
+        uuid performed_by FK
+        uuid area_id FK
+        text account_no
+        uuid borrower_id FK
+        uuid previous_borrower_id FK
+        uuid collector_id FK
+        uuid previous_collector_id FK
+        text details
+    }
