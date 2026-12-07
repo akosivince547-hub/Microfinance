@@ -194,12 +194,16 @@ create trigger trg_slots_account_no before insert on slots
 create or replace function block_number_changes() returns trigger
 language plpgsql as $$
 begin
-  if tg_table_name = 'areas' and new.area_number is distinct from old.area_number then
-    raise exception 'An area number cannot be edited';
-  end if;
-  if tg_table_name = 'slots' and (new.account_no is distinct from old.account_no
-      or new.area_id is distinct from old.area_id or new.position is distinct from old.position) then
-    raise exception 'An account number cannot be edited';
+  if tg_table_name = 'areas' then
+    if new.area_number is distinct from old.area_number then
+      raise exception 'An area number cannot be edited';
+    end if;
+  elsif tg_table_name = 'slots' then
+    if new.account_no is distinct from old.account_no
+        or new.area_id is distinct from old.area_id
+        or new.position is distinct from old.position then
+      raise exception 'An account number cannot be edited';
+    end if;
   end if;
   return new;
 end $$;
@@ -405,6 +409,17 @@ revoke all on all tables in schema public from anon;
 revoke delete on profiles, collectors, areas, slots, borrowers, loans, area_verifications, payments, activity_logs from authenticated;
 revoke update on areas from authenticated;
 grant  update (collector_id) on areas to authenticated;
+
+-- table-level read access; RLS policies below decide WHICH rows each role sees.
+-- (default privileges may be absent after a "drop schema public cascade" reset,
+--  so grant SELECT explicitly for current and future tables.)
+grant  select on all tables in schema public to authenticated;
+alter default privileges in schema public grant select on tables to authenticated;
+
+-- write access for current and future tables; RLS policies below decide
+-- WHO may insert/update (e.g. areas_add requires role 'manager').
+grant  insert on all tables in schema public to authenticated;
+alter default privileges in schema public grant insert on tables to authenticated;
 
 drop policy if exists profiles_read      on profiles;
 create policy profiles_read      on profiles for select to authenticated using (user_id = auth.uid() or app_role() = 'manager');

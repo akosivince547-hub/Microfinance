@@ -2,6 +2,7 @@ import express from "express";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 
+import areaRoutes from "./modules/areas/areas.routes.js";
 import authRoutes from "./modules/auth/auth.routes.js";
 import healthRoutes from "./modules/health/health.routes.js";
 
@@ -28,6 +29,7 @@ app.use("/api", apiLimiter);
 // API routes
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/areas", areaRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
