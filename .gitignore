@@ -1,3 +1,4 @@
 node_modules/
 .env
 Docs/
+backend/db/erd/

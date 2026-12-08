@@ -1,0 +1,22 @@
+$kind: http-request
+name: http://localhost:3000/api/collectors/60bf09af-1c36-4c4d-97a9-b80a290c9597/area
+description: ""
+url: http://localhost:3000/api/collectors/60bf09af-1c36-4c4d-97a9-b80a290c9597/area
+method: PATCH
+headers:
+  - key: Authorization
+    value: ""
+    disabled: true
+    description: ""
+body:
+  type: json
+  content: "{\r
+
+    \  \"area_id\" : \"684c09ae-d143-4d77-a7a5-dfacde824306\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJFUzI1NiIsImtpZCI6ImY0ZGY4YzE2LWE2OTgtNGNkZS05M2MxLTYyNDMzYmUwYmMyMCIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2p3ZHB1d3V0dW1weGZpc3hocHFpLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiI2ODEyNWNkNy1iMzRkLTRmZTMtYmI5Ny1iN2E0NWVmY2Y0YWIiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzk2NjUxNjc2LCJpYXQiOjE3OTY2NDgwNzYsImVtYWlsIjoiY3JvY3NtZW4wQGdtYWlsLmNvbSIsInBob25lIjoiIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWxfdmVyaWZpZWQiOnRydWV9LCJyb2xlIjoiYXV0aGVudGljYXRlZCIsImFhbCI6ImFhbDEiLCJhbXIiOlt7Im1ldGhvZCI6InBhc3N3b3JkIiwidGltZXN0YW1wIjoxNzk2NjQ4MDc2fV0sInNlc3Npb25faWQiOiJlOTNjNGRkYi0zZDc0LTRiMzktOTI4NC00NjU2YWMzZmJmZWMiLCJpc19hbm9ueW1vdXMiOmZhbHNlfQ.h7KE-DAbVemCED3Z2D9ie3GZOmnmZRtNrxP42Xplpb8ICQhKDFSHrgrOxpFJDSwSiI4Vm81GbupNA5Y6C4CvXg
+order: 1000

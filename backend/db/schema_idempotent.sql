@@ -409,6 +409,7 @@ revoke all on all tables in schema public from anon;
 revoke delete on profiles, collectors, areas, slots, borrowers, loans, area_verifications, payments, activity_logs from authenticated;
 revoke update on areas from authenticated;
 grant  update (collector_id) on areas to authenticated;
+grant  update (current_borrower_id) on slots to authenticated;
 
 -- table-level read access; RLS policies below decide WHICH rows each role sees.
 -- (default privileges may be absent after a "drop schema public cascade" reset,

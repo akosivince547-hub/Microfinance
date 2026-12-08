@@ -4,6 +4,9 @@ import rateLimit from "express-rate-limit";
 
 import areaRoutes from "./modules/areas/areas.routes.js";
 import authRoutes from "./modules/auth/auth.routes.js";
+import collectorsRoutes from "./modules/collectors/collectors.routes.js";
+import slotsRoutes from "./modules/slots/slots.routes.js";
+import borrowerRoutes from "./modules/borrowers/borrowers.routes.js";
 import healthRoutes from "./modules/health/health.routes.js";
 
 import { notFound, errorHandler } from "./middleware/error.middleware.js";
@@ -29,7 +32,12 @@ app.use("/api", apiLimiter);
 // API routes
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
+
 app.use("/api/areas", areaRoutes);
+app.use("/api/areas/:area_id/slots", slotsRoutes);
+app.use("/api/areas/:area_id/borrowers", borrowerRoutes);
+
+app.use("/api/collectors", collectorsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
