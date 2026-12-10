@@ -66,6 +66,7 @@ export const updateBorrowerNameCtrl= async (req, res, next) => {
       message: "Borrower Updated",
       data: { borrower },
     });
-  } catch (error) {}
-  return next(error);
+  } catch (error) {
+    return next(error);
+  }
 };

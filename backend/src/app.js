@@ -7,6 +7,11 @@ import authRoutes from "./modules/auth/auth.routes.js";
 import collectorsRoutes from "./modules/collectors/collectors.routes.js";
 import slotsRoutes from "./modules/slots/slots.routes.js";
 import borrowerRoutes from "./modules/borrowers/borrowers.routes.js";
+import loansRoutes from "./modules/loans/loans.routes.js";
+import draftsRoutes from "./modules/drafts/drafts.routes.js";
+import paymentsRoutes from "./modules/payments/payments.routes.js";
+import reportsRoutes from "./modules/reports/reports.routes.js";
+import logsRoutes from "./modules/logs/logs.routes.js";
 import healthRoutes from "./modules/health/health.routes.js";
 
 import { notFound, errorHandler } from "./middleware/error.middleware.js";
@@ -35,9 +40,15 @@ app.use("/api/auth", authRoutes);
 
 app.use("/api/areas", areaRoutes);
 app.use("/api/areas/:area_id/slots", slotsRoutes);
+//PATCH
 app.use("/api/areas/:area_id/borrowers", borrowerRoutes);
+app.use("/api/areas/:area_id/drafts", draftsRoutes);
+app.use("/api/payments", paymentsRoutes);
+app.use("/api/reports", reportsRoutes);
+app.use("/api/logs", logsRoutes);
 
 app.use("/api/collectors", collectorsRoutes);
+app.use("/api/borrowers", loansRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

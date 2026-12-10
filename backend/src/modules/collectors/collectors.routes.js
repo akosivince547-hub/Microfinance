@@ -18,10 +18,8 @@ const router = Router();
 // All routes require authentication
 router.use(authenticate);
 
-// GET /api/collectors - List all collectors (Manager & Secretary)
 router.get("/", listCollectors);
 
-// POST /api/collectors - Add new collector (Manager only)
 router.post(
   "/",
   authorize("manager", "secretary"),
@@ -36,4 +34,12 @@ router.patch(
   validate(assignAreaSchema),
   assignCollectorArea,
 );
+
+router.patch(
+  "/:collector_id/remove",
+  authorize("manager"),
+  validate(removeCollectorSchema),
+  markCollectorRemoved,
+);
+
 export default router;

@@ -1,0 +1,1 @@
+export { getLogs, getLogById } from "./logs.query.service.js";

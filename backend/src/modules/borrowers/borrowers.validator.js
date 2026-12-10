@@ -38,7 +38,7 @@ export const editNameSchema = z.object({
   }),
   body: z
     .object({
-      ull_name: z
+      full_name: z
         .string()
         .min(1, "Full name is required")
         .max(50, "Full name is too long")
